@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Карта Судьбы 2025 - Узнай своё будущее</title>
+    <meta name="description" content="Вытяни свою карту судьбы и узнай персональное предсказание на 2025 год. Мистический расклад таро с современным дизайном.">
+    <meta name="keywords" content="карта судьбы, предсказание 2025, таро онлайн, гадание, будущее">
+    
+    <meta property="og:title" content="Карта Судьбы 2025 - Узнай своё будущее">
+    <meta property="og:description" content="Вытяни свою карту судьбы и узнай персональное предсказание на 2025 год">
+    
+    <meta name="twitter:title" content="Карта Судьбы 2025 - Узнай своё будущее">
+    <meta name="twitter:description" content="Вытяни свою карту судьбы и узнай персональное предсказание на 2025 год">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --bg-primary: #0A0B0F;
+            --bg-secondary: #1A1B23;
+            --bg-card: #252530;
+            --text-primary: #FFFFFF;
+            --text-secondary: #E2E8F0;
+            --text-muted: #94A3B8;
+            --accent-primary: #7C3AED;
+            --accent-secondary: #C084FC;
+            --accent-gold: #F59E0B;
+            --border-color: #374151;
+            --border-accent: #581C87;
+        }
+    }
+
+    @layer base {
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        .mystical-font {
+            font-family: 'Cinzel', serif;
+            font-weight: 500;
+        }
+        
+        .glow-subtle {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+        }
+        
+        .glow-accent {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+        }
+    }
+
+    @layer components {
+        .card-minimal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-minimal:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-secondary);
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+        
+        .card-destiny {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            width: 100px;
+            height: 140px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-destiny:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px) rotateY(5deg);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.2);
+        }
+        
+        .card-destiny::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(245, 158, 11, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .card-destiny:hover::before {
+            opacity: 1;
+        }
+        
+        .icon-minimal {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .icon-minimal:hover {
+            background: rgba(124, 58, 237, 0.2);
+            border-color: rgba(124, 58, 237, 0.4);
+            transform: translateY(-2px);
+        }
+    }
+
+    @layer utilities {
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .float-gentle {
+            animation: floatGentle 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel" src="components/HeroSection.js"></script>
+    <script type="text/babel" src="components/CardDeck.js"></script>
+    <script type="text/babel" src="components/CardResult.js"></script>
+    <script type="text/babel" src="components/FreeSection.js"></script>
+    <script type="text/babel" src="components/NumerologySection.js"></script>
+    <script type="text/babel" src="components/PremiumOffer.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+    <script type="text/babel" src="utils/cardData.js"></script>
+    <script type="text/babel" src="utils/numerologyCalculator.js"></script>
+    <script type="text/babel" src="utils/geminiAPI.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
